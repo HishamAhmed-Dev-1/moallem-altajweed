@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة هشام أحمد للتسويق التعليمي القرآني</title>
+    <style>
+        :root {
+            --primary: #0f5132;
+            --secondary: #d4af37;
+            --bg-light: #f8f9fa;
+            --text-dark: #212529;
+            --white: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        
+        /* الهيدر الرئيسي */
+        header {
+            background: linear-gradient(135deg, var(--primary), #08331f);
+            color: var(--white);
+            padding: 2.5rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--secondary);
+        }
+        header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        header p { color: #e0e0e0; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+
+        /* الحاوية الرئيسية */
+        .container { max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+
+        /* قسم المشاريع والتطبيقات */
+        .section-title { text-align: center; color: var(--primary); margin-bottom: 1.5rem; font-size: 1.6rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--primary);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card.featured { border-top-color: var(--secondary); }
+        .badge {
+            display: inline-block;
+            background: var(--secondary);
+            color: #000;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            width: fit-content;
+        }
+        .card h3 { color: var(--primary); margin-bottom: 0.8rem; }
+        .card p { color: #555; font-size: 0.95rem; margin-bottom: 1.5rem; }
+        
+        .btn {
+            display: inline-block;
+            text-align: center;
+            background: var(--primary);
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #0a3b24; }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            margin-top: 0.5rem;
+        }
+        .btn-outline:hover { background: var(--primary); color: var(--white); }
+
+        /* الفوتر */
+        footer {
+            background: #1a1a1a;
+            color: #aaa;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>منظومة هشام أحمد للتسويق التعليمي القرآني</h1>
+        <p>منصة رقمية متكاملة لتطوير ونشر التطبيقات التعليمية التفاعلية لخدمة القرآن الكريم وعلوم التجويد</p>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">مشاريع وتطبيقات المنظومة</h2>
+        
+        <div class="grid">
+            <!-- المشروع الأول: لعبة مسابقة القرآن الكريم -->
+            <div class="card featured">
+                <div>
+                    <span class="badge">متاح الآن</span>
+                    <h3>لعبة مسابقة القرآن الكريم والتجويد</h3>
+                    <p>مسابقة تفاعلية صوتية برواية حفص عن عاصم بصوت الشيخ محمود خليل الحصري، مقسمة إلى مستويات متدرجة لتعزيز الحفظ وأحكام التجويد.</p>
+                </div>
+                <div>
+                    <!-- رابط صفحة اللعبة المدمجة -->
+                    <a href="game/index.html" class="btn" style="width: 100%;">ابدأ اللعب عبر المتصفح</a>
+                    <!-- رابط تحميل تطبيق الأندرويد -->
+                    <a href="#download-apk" class="btn btn-outline" style="width: 100%;">تحميل تطبيق Android</a>
+                </div>
+            </div>
+
+            <!-- مساحة مستقبلية قابلة للتوسع -->
+            <div class="card">
+                <div>
+                    <span class="badge" style="background: #e2e8f0; color: #475569;">قريباً في المنظومة</span>
+                    <h3>المشاريع التعليمية القادمة</h3>
+                    <p>نعمل على تطوير أدوات وتطبيقات تفاعلية جديدة لخدمة دارسي القرآن الكريم والمعلمين ضمن منظومة هشام أحمد.</p>
+                </div>
+                <div>
+                    <a href="#telegram" class="btn btn-outline" style="width: 100%;">تابع التحديثات عبر قناتنا</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 منظومة هشام أحمد للتسويق التعليمي القرآني</p>
+    </footer>
+
+</body>
+</html>
