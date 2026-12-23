@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة المصحف التعليمية - منظومة هشام أحمد</title>
+    <style>
+        :root {
+            --primary: #0f5132;
+            --secondary: #d4af37;
+            --bg: #f4f6f5;
+            --white: #ffffff;
+            --success: #198754;
+            --danger: #dc3545;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: #222; display: flex; flex-direction: column; min-height: 100vh; }
+        header {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1.2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--secondary);
+            position: relative;
+        }
+        .back-btn {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 1px solid var(--secondary);
+            padding: 4px 10px;
+            border-radius: 5px;
+        }
+        .container {
+            max-width: 700px;
+            width: 95%;
+            margin: 1.5rem auto;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            flex: 1;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: #e9ecef;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .level-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .level-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            border-bottom: 3px solid var(--secondary);
+        }
+        .level-btn:hover { background: #0a3b24; transform: translateY(-2px); }
+        .audio-box {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 1.2rem;
+            border-radius: 10px;
+            border: 2px dashed var(--primary);
+            margin-bottom: 1.5rem;
+        }
+        .play-btn {
+            background: var(--secondary);
+            color: #000;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+        }
+        .question-text { font-size: 1.3rem; font-weight: bold; color: var(--primary); text-align: center; margin-bottom: 1.2rem; }
+        .options-list { display: flex; flex-direction: column; gap: 0.8rem; }
+        .option-btn {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            text-align: right;
+            transition: 0.2s;
+        }
+        .option-btn:hover { border-color: var(--primary); background: #eef5f1; }
+        .option-btn.correct { background: var(--success); color: white; border-color: var(--success); }
+        .option-btn.wrong { background: var(--danger); color: white; border-color: var(--danger); }
+        .hidden { display: none; }
+        .feedback { text-align: center; font-weight: bold; margin-top: 1rem; font-size: 1.1rem; min-height: 28px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="../index.html" class="back-btn">الرئيسية</a>
+    <h2>لعبة المصحف التعليمية</h2>
+    <small>برواية حفص عن عاصم - بصوت الشيخ محمود خليل الحصري</small>
+</header>
+
+<div class="container">
+    <!-- شاشة اختيار السورة / المستوى -->
+    <div id="menu-screen">
+        <h3 style="text-align: center; color: var(--primary); margin-bottom: 1rem;">اختر السورة للبدء</h3>
+        <div class="level-grid">
+            <button class="level-btn" onclick="startSurah('fatiha')">سورة الفاتحة</button>
+            <button class="level-btn" onclick="startSurah('ikhlas')">سورة الإخلاص</button>
+            <button class="level-btn" onclick="startSurah('falaq')">سورة الفلق</button>
+            <button class="level-btn" onclick="startSurah('nas')">سورة الناس</button>
+        </div>
+    </div>
+
+    <!-- شاشة اللعب -->
+    <div id="game-screen" class="hidden">
+        <div class="stats-bar">
+            <span id="surah-title">السورة</span>
+            <span>النقاط: <span id="score">0</span></span>
+        </div>
+
+        <div class="audio-box">
+            <p style="margin-bottom: 0.8rem; color: #555;">استمع للآية الكريمة ثم أجب:</p>
+            <button class="play-btn" onclick="playCurrentAudio()">🔊 استماع للتلاوة</button>
+        </div>
+
+        <div class="question-text" id="question-text">السؤال هنا</div>
+        <div class="options-list" id="options-list"></div>
+        <div class="feedback" id="feedback"></div>
+        <button id="next-btn" class="level-btn hidden" style="width: 100%; margin-top: 1rem;" onclick="nextQuestion()">السؤال التالي ⬅</button>
+    </div>
+</div>
+
+<script>
+    const quranData = {
+        fatiha: {
+            title: "سورة الفاتحة",
+            questions: [
+                {
+                    audio: "https://everyayah.com",
+                    q: "ما الآية التي تلي قوله تعالى: (الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ)؟",
+                    options: ["الرَّحْمَٰنِ الرَّحِيمِ", "مَالِكِ يَوْمِ الدِّينِ", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ"],
+                    answer: 0
+                },
+                {
+                    audio: "https://everyayah.com",
+                    q: "ما حكم النون الساكنة والتنوين في (يَوْمِ الدِّينِ) عند الوصل بما بعدها؟",
+                    options: ["إظهار حلقي", "إدغام بغنة", "لا يوجد نون ساكنة أو تنوين في الكلمة"],
+                    answer: 2
+                }
+            ]
+        },
+        ikhlas: {
+            title: "سورة الإخلاص",
+            questions: [
+                {
+                    audio: "https://everyayah.com",
+                    q: "ما الآية التالية لقوله تعالى: (قُلْ هُوَ اللَّهُ أَحَدٌ)؟",
+                    options: ["لَمْ يَلِدْ وَلَمْ يُولَدْ", "اللَّهُ الصَّمَدُ", "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ"],
+                    answer: 1
+                },
+                {
+                    audio: "https://everyayah.com",
+                    q: "ما حكم النون الساكنة في (يَكُن لَّهُ)؟",
+                    options: ["إدغام كامل بدون غنة", "إخفاء حقيقي", "إقلاب"],
+                    answer: 0
+                }
+            ]
+        },
+        falaq: {
+            title: "سورة الفلق",
+            questions: [
+                {
+                    audio: "https://everyayah.com",
+                    q: "ما حكم النون الساكنة في (مِن شَرِّ)؟",
+                    options: ["إظهار حلقي", "إخفاء حقيقي بغنة", "إدغام بغنة"],
+                    answer: 1
+                }
+            ]
+        },
+        nas: {
+            title: "سورة الناس",
+            questions: [
+                {
+                    audio: "https://everyayah.com",
+                    q: "ما حكم النون الساكنة في (مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ)؟",
+                    options: ["إخفاء حقيقي", "إظهار حلقي", "إدغام بدون غنة"],
+                    answer: 0
+                }
+            ]
+        }
+    };
+
+    let currentSurah = null;
+    let qIndex = 0;
+    let score = 0;
+    let currentAudio = new Audio();
+
+    function stopAudio() {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+    }
+
+    function startSurah(surahKey) {
+        stopAudio();
+        currentSurah = quranData[surahKey];
+        qIndex = 0;
+        score = 0;
+        document.getElementById('score').innerText = score;
+        document.getElementById('surah-title').innerText = currentSurah.title;
+        document.getElementById('menu-screen').classList.add('hidden');
+        document.getElementById('game-screen').classList.remove('hidden');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        stopAudio();
+        const qObj = currentSurah.questions[qIndex];
+        document.getElementById('question-text').innerText = qObj.q;
+        document.getElementById('feedback').innerText = "";
+        document.getElementById('next-btn').classList.add('hidden');
+        
+        const optionsDiv = document.getElementById('options-list');
+        optionsDiv.innerHTML = "";
+        
+        qObj.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(idx, btn);
+            optionsDiv.appendChild(btn);
+        });
+        playCurrentAudio();
+    }
+
+    function playCurrentAudio() {
+        stopAudio();
+        const qObj = currentSurah.questions[qIndex];
+        currentAudio.src = qObj.audio;
+        currentAudio.play().catch(() => {
+            document.getElementById('feedback').innerText = "اضغط على زر الاستماع لتشغيل التلاوة";
+        });
+    }
+
+    function checkAnswer(selectedIdx, btnElement) {
+        const qObj = currentSurah.questions[qIndex];
+        const allBtns = document.querySelectorAll('.option-btn');
+        allBtns.forEach(b => b.disabled = true);
+
+يُرجى استخدام الرمز البرمجي بحذر.
+if (selectedIdx === qObj.answer) {
+btnElement.classList.add('correct');
+document.getElementById('feedback').innerText = "أحسنت! إجابة صحيحة 🎉";
+document.getElementById('feedback').style.color = "var(--success)";
+score += 10;
+document.getElementById('score').innerText = score;
+} else {
+btnElement.classList.add('wrong');
+allBtns[qObj.answer].classList.add('correct');
+document.getElementById('feedback').innerText = "حاول مرة أخرى في السؤال القادم";
+document.getElementById('feedback').style.color = "var(--danger)";
+}
+document.getElementById('next-btn').classList.remove('hidden');
+}
+function nextQuestion() {
+qIndex++;
+if (qIndex < currentSurah.questions.length) {
+loadQuestion();
+} else {
+stopAudio();
+alert("ما شاء الله! أنهيت " + currentSurah.title + " بنتيجة: " + score);
+document.getElementById('game-screen').classList.add('hidden');
+document.getElementById('menu-screen').classList.remove('hidden');
+}
+}
+</script>
+</body>
+</html>
